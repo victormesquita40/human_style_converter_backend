@@ -1,0 +1,22 @@
+{
+  "kind": "collectionType",
+  "collectionName": "sidebar_items",
+  "info": {
+    "singularName": "sidebar-item",
+    "pluralName": "sidebar-items",
+    "displayName": "Sidebar Item",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "link": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "clients-kirinari",
+  "info": {
+    "singularName": "client-kirinari",
+    "pluralName": "clients-kirinari",
+    "displayName": "Client-kirinari",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "UID": {
+      "type": "uid"
+    },
+    "profiles": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::profile-kirinari.profile-kirinari",
+      "mappedBy": "client"
+    },
+    "user_email": {
+      "type": "string",
+      "unique": false,
+      "required": true
+    }
+  }
+}

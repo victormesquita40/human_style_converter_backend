@@ -1,0 +1,44 @@
+{
+  "kind": "collectionType",
+  "collectionName": "profiles",
+  "info": {
+    "singularName": "profile",
+    "pluralName": "profiles",
+    "displayName": "Profile",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "tools": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::tool.tool"
+    },
+    "client": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::client.client",
+      "inversedBy": "profiles"
+    },
+    "responses": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::respostas-json.respostas-json",
+      "mappedBy": "profile"
+    },
+    "biodata_readings": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::biodata-reading.biodata-reading",
+      "mappedBy": "profile"
+    },
+    "user_email": {
+      "type": "string",
+      "unique": false,
+      "required": true
+    }
+  }
+}

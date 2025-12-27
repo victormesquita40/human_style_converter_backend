@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "respostas-jsons-kinari",
+  "info": {
+    "singularName": "respostas-json-kinari",
+    "pluralName": "respostas-jsons-kinari",
+    "displayName": "Respostas JSON Kinari"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "client_uid": {
+      "type": "string",
+      "required": true
+    },
+    "profileid": {
+      "type": "integer",
+      "required": true
+    },
+    "email": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "datetime"
+    },
+    "answers": {
+      "type": "json"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "profiles-kirinari",
+  "info": {
+    "singularName": "profile-kirinari",
+    "pluralName": "profiles-kirinari",
+    "displayName": "Profile-kirinari"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "tools": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::tool.tool"
+    },
+    "client": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::client-kirinari.client-kirinari",
+      "inversedBy": "profiles"
+    },
+    "responses": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::respostas-json-kinari.respostas-json-kinari",
+      "mappedBy": "profile"
+    },
+    "biodata_readings": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::biodata-reading.biodata-reading",
+      "mappedBy": "profile-kirinari"
+    },
+    "user_email": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

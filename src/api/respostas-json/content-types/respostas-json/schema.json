@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "respostas_jsons",
+  "info": {
+    "singularName": "respostas-json",
+    "pluralName": "respostas-jsons",
+    "displayName": "Respostas JSON",
+    "description": "Armazena respostas de questionários em formato JSON para perfis"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "client_uid": {
+      "type": "string",
+      "required": true
+    },
+    "profileid": {
+      "type": "integer",
+      "required": true
+    },
+    "email": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "datetime"
+    },
+    "answers": {
+      "type": "json"
+    }
+  }
+}

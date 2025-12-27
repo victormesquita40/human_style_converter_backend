@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "dundaloo_biodata",
+  "info": {
+    "singularName": "dundaloo-biodata",
+    "pluralName": "dundaloo-biodatas",
+    "displayName": "Dundaloo Biodata",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "profile": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::profile.profile",
+      "required": true
+    },
+    "pdf_file": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["application/pdf"]
+    },
+    "timestamp": {
+      "type": "datetime"
+    },
+    "notes": {
+      "type": "text"
+    },
+    "extracted_data": {
+      "type": "json"
+    }
+  }
+}

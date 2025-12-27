@@ -1,0 +1,67 @@
+{
+  "kind": "collectionType",
+  "collectionName": "questions",
+  "info": {
+    "singularName": "question",
+    "pluralName": "questions",
+    "displayName": "Question",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "tools": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tool.tool",
+      "inversedBy": "questions"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "required": false
+    },
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "section",
+        "subSection",
+        "shortText",
+        "longText",
+        "number",
+        "singleChoice",
+        "singleChoiceInline",
+        "multiChoice",
+        "singleDropdown",
+        "date"
+      ]
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "options": {
+      "type": "json"
+    },
+    "order": {
+      "type": "integer",
+      "required": true
+    },
+    "prompt": {
+      "type": "richtext",
+      "required": true
+    }
+  }
+}
