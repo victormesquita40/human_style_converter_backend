@@ -451,6 +451,7 @@ export interface ApiClientKirinariClientKirinari
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    user_email: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
