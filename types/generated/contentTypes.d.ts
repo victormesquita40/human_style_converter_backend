@@ -865,6 +865,45 @@ export interface ApiSidebarItemSidebarItem extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiTimesheetEntryTimesheetEntry
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'timesheet_entries';
+  info: {
+    displayName: 'TimesheetEntry';
+    pluralName: 'timesheet-entries';
+    singularName: 'timesheet-entry';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    date: Schema.Attribute.Date;
+    description: Schema.Attribute.String;
+    entry_status: Schema.Attribute.Enumeration<
+      ['pending', 'approved', 'paid']
+    > &
+      Schema.Attribute.DefaultTo<'pending'>;
+    hours: Schema.Attribute.Decimal;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::timesheet-entry.timesheet-entry'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    users_permissions_user: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::users-permissions.user'
+    >;
+  };
+}
+
 export interface ApiToolTool extends Struct.CollectionTypeSchema {
   collectionName: 'tools';
   info: {
@@ -1388,6 +1427,10 @@ export interface PluginUsersPermissionsUser
       'manyToOne',
       'plugin::users-permissions.role'
     >;
+    timesheet_entries: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::timesheet-entry.timesheet-entry'
+    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1424,6 +1467,7 @@ declare module '@strapi/strapi' {
       'api::respostas-json-kinari.respostas-json-kinari': ApiRespostasJsonKinariRespostasJsonKinari;
       'api::respostas-json.respostas-json': ApiRespostasJsonRespostasJson;
       'api::sidebar-item.sidebar-item': ApiSidebarItemSidebarItem;
+      'api::timesheet-entry.timesheet-entry': ApiTimesheetEntryTimesheetEntry;
       'api::tool.tool': ApiToolTool;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;

@@ -11,6 +11,7 @@
   "options": {
     "draftAndPublish": false
   },
+  "pluginOptions": {},
   "attributes": {
     "username": {
       "type": "string",
@@ -69,6 +70,12 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "api::client.client"
+    },
+    "timesheet_entries": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::timesheet-entry.timesheet-entry",
+      "mappedBy": "users_permissions_user"
     }
   }
 }
