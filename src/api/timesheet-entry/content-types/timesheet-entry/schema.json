@@ -34,6 +34,12 @@
       "relation": "manyToOne",
       "target": "plugin::users-permissions.user",
       "inversedBy": "timesheet_entries"
+    },
+    "rate": {
+      "type": "integer"
+    },
+    "supervisor_signature": {
+      "type": "text"
     }
   }
 }

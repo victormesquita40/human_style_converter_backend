@@ -1,36 +1,27 @@
 'use strict';
-
-/**
- * timesheet-entry controller
- */
-
 const { createCoreController } = require('@strapi/strapi').factories;
 
 module.exports = createCoreController('api::timesheet-entry.timesheet-entry', ({ strapi }) => ({
   async create(ctx) {
     const user = ctx.state.user;
+    if (!user) return ctx.badRequest('No authenticated user found');
 
-    // Security Check: User must be logged in
-    if (!user) {
-      return ctx.badRequest('No authenticated user found');
-    }
+    // FIX: Extract rate and supervisor_signature from the request
+    const { date, hours, description, rate, supervisor_signature } = ctx.request.body.data;
 
-    // Get the data from the frontend
-    const { date, hours, description } = ctx.request.body.data;
-
-    // Create the entry using Entity Service (Bypasses the 'Invalid Key' check)
     const entry = await strapi.entityService.create('api::timesheet-entry.timesheet-entry', {
       data: {
         date,
         hours,
         description,
+        rate,
+        supervisor_signature, // Pass the image data
         entry_status: 'pending',
-        users_permissions_user: user.id, // We manually assign the user here
-        publishedAt: new Date() // Publish immediately
+        users_permissions_user: user.id, 
+        publishedAt: new Date()
       }
     });
 
-    // Return the sanitized result
     const sanitizedEntity = await this.sanitizeOutput(entry, ctx);
     return this.transformResponse(sanitizedEntity);
   }

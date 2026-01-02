@@ -894,6 +894,8 @@ export interface ApiTimesheetEntryTimesheetEntry
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    rate: Schema.Attribute.Integer;
+    supervisor_signature: Schema.Attribute.Text;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
